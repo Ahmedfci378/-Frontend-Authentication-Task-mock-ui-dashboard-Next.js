@@ -176,6 +176,16 @@ export default function ProductPage() {
         >
         T-Shirt
         </span>
+        <img
+        src="/12.png"
+        alt=""
+        style={{
+            position: 'absolute',
+            right: 50
+        }}
+        />
+
+
           <h3 className="fw-bold">
             J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Blue
           </h3>

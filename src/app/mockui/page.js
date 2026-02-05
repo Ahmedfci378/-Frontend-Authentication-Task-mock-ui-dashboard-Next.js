@@ -1,6 +1,14 @@
 'use client'
 
 export default function ProductPage() {
+    const ratings = [
+  { star: 5, percent: 67 },
+  { star: 4, percent: 15 },
+  { star: 3, percent: 6 },
+  { star: 2, percent: 3 },
+  { star: 1, percent: 9 },
+]
+
   return (
     <>
     <header className="border-bottom bg-white">
@@ -121,7 +129,7 @@ export default function ProductPage() {
                 >
                   <button className="btn btn-outline-secondary px-3">-</button>
                  <span
-                    className="d-flex align-items-center justify-content-center border"
+                    className="d-flex align-items-center justify-content-center border fw-semibold"
                     style={{
                         width: 50,
                         height: 38,
@@ -137,13 +145,13 @@ export default function ProductPage() {
                   <button className="btn btn-outline-secondary px-3">+</button>
                 </div>
 
-                <h5 className="mb-0">$300.00</h5>
+                <h5 className="mb-0 fw-semibold">$300.00</h5>
 
                 <button
                   className="btn text-white px-3"
-                  style={{ backgroundColor: '#BE968E', whiteSpace: 'nowrap' }}
+                  style={{ backgroundColor: '#BE968E', whiteSpace: 'nowrap',marginLeft: 80 }}
                 >
-                  <i className="bi bi-cart me-2" style={{ marginLeft: 80 }}></i>
+                  <i className="bi bi-cart me-2" ></i>
                   Add To Cart
                 </button>
 
@@ -222,8 +230,8 @@ export default function ProductPage() {
       {/* الدائرة الداخلية */}
       <span
         style={{
-          width: 34,
-          height: 34,
+          width: 28,
+          height: 28,
           borderRadius: '50%',
           backgroundColor: color
         }}
@@ -257,32 +265,47 @@ export default function ProductPage() {
           <p className="text-muted mb-0">Rating</p>
         </div>
 
-        <div className="col-md-6">
-          {[5, 4, 3, 2, 1].map(star => (
-            <div key={star} className="d-flex align-items-center mb-2">
-              <span className="me-2" style={{ width: 40 }}>{star} ★</span>
+       <div className="col-md-6">
+  {ratings.map(item => (
+    <div
+      key={item.star}
+      className="d-flex align-items-center mb-2"
+    >
+      {/* stars */}
+      <span className="me-2" style={{ width: 40 }}>
+        {item.star} ★
+      </span>
 
-              <div
-                className="progress"
-                style={{
-                  width: '100%',
-                  height: 8,
-                  backgroundColor: '#E9ECEF',
-                  borderRadius: 10
-                }}
-              >
-                <div
-                  className="progress-bar"
-                  style={{
-                    width: `${star * 15}%`,
-                    backgroundColor: '#BE968E',
-                    borderRadius: 10
-                  }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* progress */}
+      <div
+        className="progress flex-grow-1"
+        style={{
+          height: 8,
+          backgroundColor: '#E9ECEF',
+          borderRadius: 10
+        }}
+      >
+        <div
+          className="progress-bar"
+          style={{
+            width: `${item.percent}%`,
+            backgroundColor: '#BE968E',
+            borderRadius: 10
+          }}
+        />
+      </div>
+
+      {/* percentage */}
+      <span
+        className="ms-3 text-muted"
+        style={{ width: 40 }}
+      >
+        {item.percent}%
+      </span>
+    </div>
+  ))}
+</div>
+
 
         <div className="col-md-3 text-end">
           <p className="text-muted mb-1">Total Reviews</p>
@@ -312,12 +335,16 @@ export default function ProductPage() {
         <div className="flex-grow-1">
 
           {/* Name + Stars */}
-          <div className="d-flex align-items-center gap-2 mb-2">
+          <div className="d-flex align-items-center mb-2">
             <h6 className="fw-bold mb-0">Alex Dwaien</h6>
             <div style={{ color: '#BE968E', fontSize: 14 }}>
               ★★★★☆
             </div>
+            <span className="ms-auto text-muted" style={{ fontSize: 13 }}>
+                4 months ago
+        </span>
           </div>
+         
 
           {/* Paragraph */}
           <p className="text-muted mb-0">

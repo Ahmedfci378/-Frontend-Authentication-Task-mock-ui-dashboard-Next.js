@@ -125,7 +125,7 @@ export default function ProductPage() {
 
                 <div
                   className="input-group flex-nowrap"
-                  style={{ width: 130 }}
+                  style={{ width: 130,backgroundColor: '#F5F5F5', borderRadius: 8 }}
                 >
                   <button className="btn btn-outline-secondary px-3">-</button>
                  <span
@@ -248,11 +248,11 @@ export default function ProductPage() {
 ))}
 
 
-
             </div>
           </div>
         </div>
       </div>
+
 
       {/* Reviews */}
       <hr className="my-5" />
@@ -296,15 +296,15 @@ export default function ProductPage() {
       </div>
 
       {/* percentage */}
-      <span
-        className="ms-3 text-muted"
-        style={{ width: 40 }}
-      >
-        {item.percent}%
-      </span>
+        <span
+            className="ms-3 text-muted"
+            style={{ width: 40 }}
+        >
+            {item.percent}%
+        </span>
+        </div>
+    ))}
     </div>
-  ))}
-</div>
 
 
         <div className="col-md-3 text-end">
@@ -360,15 +360,38 @@ export default function ProductPage() {
 
 </div>
 
+    <div className="d-flex justify-content-center my-4">
+  <span
+    className="px-4 py-2"
+    style={{
+      backgroundColor: '#FAF8F7',
+      border: '1px solid #efebea',
+      borderRadius: 6,
+      cursor: 'pointer'
+    }}
+  >
+    <span style={{ color: '#BE968E', fontWeight: 500 }}>
+      View more comments
+    </span>
+  </span>
+</div>
+
+
 
 
    {/* Similar Items */}
-        <h4 className="mt-5 mb-4">Similar Items</h4>
+        <h4 className="mt-5 mb-4 fw-bold">Similar Items</h4>
 
         <div className="row g-4">
   {['2.png', '3.png', '4.png', '5.png'].map(i => (
     <div key={i} className="col-6 col-md-3">
-      <div className="card h-100 border-0 position-relative">
+      <div className="card h-100 position-relative" 
+       style={{
+    border: '1px solid #efebea',
+    borderRadius: 8,
+    backgroundColor: '#fff'
+  }}
+      >
 
         {/* symbols */}
             <div
@@ -473,14 +496,17 @@ export default function ProductPage() {
 
     </div>
 
+    <div className="d-flex justify-content-center align-items-center">
+  <img src="/11.png" alt="banner" className="img-fluid" />
+</div>
 
     <footer
   className="text-light mt-5"
  style={{
   backgroundImage: `
     linear-gradient(
-      rgba(60, 50, 38, 0.6),
-      rgba(60, 50, 38, 0.6)
+      rgba(60, 50, 38, 0.8),
+      rgba(60, 50, 38, 0.8)
     ),
     url('/10.png')
   `,

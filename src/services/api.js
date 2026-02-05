@@ -5,6 +5,7 @@ const api = axios.create({
   headers: {
     Accept: "application/json",
   },
+
 });
 
 api.interceptors.request.use((config) => {
@@ -16,5 +17,7 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+  console.log("BASE URL:", process.env.NEXT_PUBLIC_BASE_URL);
+
 
 export default api;

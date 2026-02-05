@@ -155,8 +155,19 @@ export default function ProductPage() {
 
         {/* Info */}
         <div className="col-md-6">
-          <span className="badge bg-light text-dark mb-2">T-Shirt</span>
-
+        <span
+        className="badge mb-2 px-3 py-2"
+        style={{
+            backgroundColor: '#fff',
+            color: '#BE968E',
+            fontSize: '0.9rem',
+            fontWeight: 500,
+            borderRadius: '8px',
+            border: '1px solid #BE968E',
+        }}
+        >
+        T-Shirt
+        </span>
           <h3 className="fw-bold">
             J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Blue
           </h3>
@@ -164,7 +175,10 @@ export default function ProductPage() {
           <h4 className="text-danger mt-3">
             $300 <del className="text-muted fs-6">$360</del>
           </h4>
-
+            <p>this price is exlusive of taxes</p>
+          <p className="text-muted mt-3">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          </p>
           <p className="text-muted mt-3">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           </p>
@@ -179,25 +193,54 @@ export default function ProductPage() {
           <div className="mb-3">
             <label className="form-label">Size</label>
             <select className="form-select">
-              <option>XL</option>
+              <option>2XL</option>
             </select>
           </div>
 
           <div className="mb-4">
             <label className="form-label d-block">Colors</label>
             <div className="d-flex gap-2">
-              {['red', 'blue', 'gray', 'black'].map(color => (
-                <span
-                  key={color}
-                  className="rounded-circle border"
-                  style={{
-                    width: 28,
-                    height: 28,
-                    backgroundColor: color,
-                    cursor: 'pointer'
-                  }}
-                />
-              ))}
+              {['red', '#B8CCDA', '#988755', '#7198C8', '#5D5D5B'].map((color, index) => (
+  <div
+    key={color}
+    className="text-center"
+    style={{ cursor: 'pointer' }}
+  >
+    {/* الدائرة الخارجية */}
+    <div
+      style={{
+        width: 52,
+        height: 52,
+        borderRadius: '50%',
+        border: `2px solid ${index === 1 ? '#000' : '#B8CCDA'}`, // 👈 رقم 2 بوردر أسود
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        margin: '0 auto'
+      }}
+    >
+      {/* الدائرة الداخلية */}
+      <span
+        style={{
+          width: 34,
+          height: 34,
+          borderRadius: '50%',
+          backgroundColor: color
+        }}
+      />
+    </div>
+
+    {/* اسم اللون (بس للدائرة رقم 2) */}
+    {index === 1 && (
+      <small className="d-block mt-1 fw-medium">
+        blue
+      </small>
+    )}
+  </div>
+))}
+
+
+
             </div>
           </div>
         </div>

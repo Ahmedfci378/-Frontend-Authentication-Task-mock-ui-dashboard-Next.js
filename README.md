@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Authentication Task – Next.js
 
-## Getting Started
+This is a frontend authentication task built with **Next.js (App Router)** and integrated with the provided backend APIs.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Tech Stack
+- Next.js (App Router)
+- React
+- Axios
+- Bootstrap / CSS
+- LocalStorage for token handling
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ✅ Features
+- Register
+  - Name
+  - Email
+  - Mobile number
+  - Country code
+  - Password & confirmation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Login
+  - Email
+  - Password
 
-## Learn More
+- Verify Account
+  - Verification code input
 
-To learn more about Next.js, take a look at the following resources:
+- Authentication Flow
+  - JWT token stored in `localStorage`
+  - Axios interceptor for Authorization header
+  - Protected dashboard
+  - User data fetched from API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Responsive UI (Desktop & Mobile)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🔗 API Integration
+The frontend is integrated based on the provided Postman collection.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Endpoints Used
+- `POST /auth/register`
+- `POST /auth/login`
+- `POST /auth/verify-email`
+- `GET /auth/user-data`
+- `POST /auth/logout`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Axios is configured with:
+- Global `baseURL`
+- Automatic Bearer token injection via interceptors
+
+---
+
+## 🌍 Environment Variables
+Create a `.env.local` file in the project root and add:
+
